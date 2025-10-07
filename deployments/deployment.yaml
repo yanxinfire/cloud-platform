@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-platform
+  namespace: iot-cloud-platform
+  labels:
+    app: cloud-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-platform
+  template:
+    metadata:
+      labels:
+        app: cloud-platform
+    spec:
+      serviceAccountName: cloud-platform-sa
+      containers:
+        - name: cloud-platform
+          env:
+            - name: MY_POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          #        - name: RDB_PASSWORD
+          #          valueFrom:
+          #            secretKeyRef:
+          #              name: pg-secret
+          #              key: postgresql-password
+          #        envFrom:
+          #        - configMapRef:
+          #            name: common-env
+          image: ncliot/cloud-platform:latest
+          volumeMounts:
+            - name: appconfig
+              mountPath: /app/config
+      #      imagePullSecrets:
+      #      - name: {{ .Values.image.pullSecret }}
+      volumes:
+        - name: appconfig
+          configMap:
+            name: cloud-platform-appconfig

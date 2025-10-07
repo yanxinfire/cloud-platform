@@ -1,0 +1,1103 @@
+basePath: /api/v1/cloud
+definitions:
+  types.CreateDaemonSetRequest:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        description: Volumes     []Volume      `json:"volumes"`
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      ports:
+        items:
+          type: integer
+        type: array
+      replicas:
+        type: integer
+    type: object
+  types.CreateDeploymentRequest:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      ports:
+        items:
+          type: integer
+        type: array
+      replicas:
+        type: integer
+    type: object
+  types.CreateJobRequest:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        description: Volumes     []Volume      `json:"volumes"`
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      ports:
+        items:
+          type: integer
+        type: array
+      replicas:
+        type: integer
+    type: object
+  types.FailResponse:
+    properties:
+      apiVersion:
+        type: string
+      error:
+        $ref: '#/definitions/types.RespErr'
+    type: object
+  types.ListRespData:
+    properties:
+      items: {}
+      itemsPerPage:
+        type: integer
+      totalItems:
+        type: integer
+    type: object
+  types.RespErr:
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+    type: object
+  types.SingleDaemonSet:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      cluster:
+        type: string
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      nodes:
+        items:
+          type: string
+        type: array
+      pods:
+        items:
+          $ref: '#/definitions/types.SinglePod'
+        type: array
+      ports:
+        items:
+          type: integer
+        type: array
+      status:
+        $ref: '#/definitions/types.Status'
+    type: object
+  types.SingleDeployment:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      cluster:
+        type: string
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      nodes:
+        items:
+          type: string
+        type: array
+      pods:
+        items:
+          $ref: '#/definitions/types.SinglePod'
+        type: array
+      ports:
+        items:
+          type: integer
+        type: array
+      replicas:
+        type: integer
+      status:
+        $ref: '#/definitions/types.Status'
+    type: object
+  types.SingleJob:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      cluster:
+        type: string
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      nodes:
+        items:
+          type: string
+        type: array
+      pods:
+        items:
+          $ref: '#/definitions/types.SinglePod'
+        type: array
+      ports:
+        items:
+          type: integer
+        type: array
+      status:
+        $ref: '#/definitions/types.Status'
+    type: object
+  types.SinglePod:
+    properties:
+      nodeName:
+        type: string
+      podID:
+        type: string
+      status:
+        type: string
+    type: object
+  types.SingleRespData:
+    properties:
+      item: {}
+    type: object
+  types.Status:
+    properties:
+      ready:
+        type: string
+    type: object
+  types.SuccessResponse:
+    properties:
+      apiVersion:
+        type: string
+      data: {}
+    type: object
+  types.UpdateDaemonSetRequest:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        description: Volumes     []Volume      `json:"volumes"`
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      ports:
+        items:
+          type: integer
+        type: array
+      replicas:
+        type: integer
+    type: object
+  types.UpdateDeploymentRequest:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      ports:
+        items:
+          type: integer
+        type: array
+      replicas:
+        type: integer
+    type: object
+  types.UpdateJobRequest:
+    properties:
+      arguments:
+        items:
+          type: string
+        type: array
+      commands:
+        items:
+          type: string
+        type: array
+      enviroments:
+        additionalProperties:
+          type: string
+        type: object
+      hostNetwork:
+        description: Volumes     []Volume      `json:"volumes"`
+        type: boolean
+      image:
+        type: string
+      maxCpu:
+        type: integer
+      maxMem:
+        type: integer
+      minCpu:
+        type: integer
+      minMem:
+        type: integer
+      name:
+        type: string
+      ports:
+        items:
+          type: integer
+        type: array
+      replicas:
+        type: integer
+    type: object
+host: 127.0.0.1:8090
+info:
+  contact: {}
+  description: cloud-platform
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  title: cloud-platform Restful API
+  version: 0.1.0
+paths:
+  /clusters/{cluster}/namespaces/{namespace}/daemonsets:
+    get:
+      operationId: listDaemonSets
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  allOf:
+                  - $ref: '#/definitions/types.ListRespData'
+                  - properties:
+                      items:
+                        items:
+                          $ref: '#/definitions/types.SingleDaemonSet'
+                        type: array
+                    type: object
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - DaemonSet
+    post:
+      operationId: createDaemonSet
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: request body
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreateDaemonSetRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - DaemonSet
+  /clusters/{cluster}/namespaces/{namespace}/daemonsets/{daemonset}:
+    delete:
+      operationId: deleteDaemonSet
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: DaemonSet name
+        in: path
+        name: daemonset
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - DaemonSet
+    get:
+      operationId: getDaemonSet
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: DaemonSet name
+        in: path
+        name: daemonset
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  allOf:
+                  - $ref: '#/definitions/types.SingleRespData'
+                  - properties:
+                      item:
+                        $ref: '#/definitions/types.SingleDaemonSet'
+                    type: object
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - DaemonSet
+    put:
+      operationId: updateDaemonSet
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: DaemonSet name
+        in: path
+        name: daemonset
+        required: true
+        type: string
+      - description: request body
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UpdateDaemonSetRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - DaemonSet
+  /clusters/{cluster}/namespaces/{namespace}/deployments:
+    get:
+      operationId: listDeployments
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  allOf:
+                  - $ref: '#/definitions/types.ListRespData'
+                  - properties:
+                      items:
+                        items:
+                          $ref: '#/definitions/types.SingleDeployment'
+                        type: array
+                    type: object
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Deployment
+    post:
+      operationId: createDeployment
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: request body
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreateDeploymentRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Deployment
+  /clusters/{cluster}/namespaces/{namespace}/deployments/{deployment}:
+    delete:
+      operationId: deleteDeployment
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: Deployment name
+        in: path
+        name: deployment
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Deployment
+    get:
+      operationId: getDeployment
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: Deployment name
+        in: path
+        name: deployment
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  allOf:
+                  - $ref: '#/definitions/types.SingleRespData'
+                  - properties:
+                      item:
+                        $ref: '#/definitions/types.SingleDeployment'
+                    type: object
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Deployment
+    put:
+      operationId: updateDeployment
+      parameters:
+      - description: cluster name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: Deployment name
+        in: path
+        name: deployment
+        required: true
+        type: string
+      - description: request body
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UpdateDeploymentRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Deployment
+  /clusters/{cluster}/namespaces/{namespace}/jobs:
+    get:
+      operationId: listJobs
+      parameters:
+      - description: job name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  allOf:
+                  - $ref: '#/definitions/types.ListRespData'
+                  - properties:
+                      items:
+                        items:
+                          $ref: '#/definitions/types.SingleJob'
+                        type: array
+                    type: object
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Job
+    post:
+      operationId: createJob
+      parameters:
+      - description: job name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: request body
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreateJobRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Job
+  /clusters/{cluster}/namespaces/{namespace}/jobs/{job}:
+    delete:
+      operationId: deleteJob
+      parameters:
+      - description: job name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: job name
+        in: path
+        name: job
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Job
+    get:
+      operationId: getJob
+      parameters:
+      - description: job name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: job name
+        in: path
+        name: job
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  allOf:
+                  - $ref: '#/definitions/types.SingleRespData'
+                  - properties:
+                      item:
+                        $ref: '#/definitions/types.SingleJob'
+                    type: object
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Job
+    put:
+      operationId: updateJob
+      parameters:
+      - description: job name
+        in: path
+        name: cluster
+        required: true
+        type: string
+      - description: namespace name
+        in: path
+        name: namespace
+        required: true
+        type: string
+      - description: job name
+        in: path
+        name: job
+        required: true
+        type: string
+      - description: request body
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UpdateJobRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.SuccessResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.FailResponse'
+            - properties:
+                apiVersion:
+                  type: string
+                error:
+                  $ref: '#/definitions/types.RespErr'
+              type: object
+      tags:
+      - Job
+swagger: "2.0"

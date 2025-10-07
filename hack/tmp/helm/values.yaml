@@ -1,0 +1,36 @@
+global:
+  prefixName: "csec"
+  defaultNameOverride:
+    postgresql: "postgres-postgresql"
+    pgpool: "postgres-pgpool"
+
+
+image:
+  registry: localhost:32000
+  repository: library
+  name: microseg
+  tag: latest
+  pullPolicy: Always
+  pullSecret: harbor-admin-secret
+
+nameOverride: "microseg"
+fullnameOverride: "microseg"
+
+service:
+  type: ClusterIP
+  port: 8090
+  targetPort: 8090
+  # Specify the nodePort value for the NodePort service types.
+#  nodePort: 30090
+
+rbac:
+  # Create and use rbac resources
+  create: true
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 200Mi
+  requests:
+    cpu: 100m
+    memory: 200Mi
