@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/yanxinfire/cloud-platform/compare/v1.0.0...v1.0.1) (2025-10-09)
+
+
+### Bug Fixes
+
+* fix helm chart ([#4](https://github.com/yanxinfire/cloud-platform/issues/4)) ([ddd755e](https://github.com/yanxinfire/cloud-platform/commit/ddd755e9395fdaef0d6485510cb746800f39a6a6))
+
 ## 1.0.0 (2025-10-09)
 
 
