@@ -1,0 +1,52 @@
+{{- if .Values.rbac.create -}}
+kind: ClusterRole
+apiVersion: {{ include "common.capabilities.rbac.apiVersion" . }}
+metadata:
+  name: {{ include "common.names.fullname" . }}
+  labels: {{- include "common.labels.standard" . | nindent 4 }}
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+      - nodes
+      - namespaces
+      - endpoints
+      - services
+    verbs:
+      - list
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - batch
+    resources:
+      - cronjobs
+      - jobs
+    verbs:
+      - get
+      - list
+  - apiGroups:
+      - extensions
+      - apps
+    resources:
+      - daemonsets
+      - deployments
+      - networkpolicies
+      - replicasets
+      - statefulsets
+    verbs:
+      - get
+      - list
+  - apiGroups:
+      - microseg.security.cn
+    resources:
+      - microsegnetworkpolicies
+    verbs:
+      - get
+      - list
+      - create
+      - update
+      - delete
+{{- end -}}
+                         

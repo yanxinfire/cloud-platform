@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-platform
+  namespace: cloud-platform
+data:
+  config.yaml: |
+    runMode: "dev"
+    logMode: ""
+

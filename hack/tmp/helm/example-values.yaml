@@ -1,0 +1,7 @@
+global:
+  prefixName: csec
+
+image:
+  registry: harbor.local.example.com
+  repository: library
+  tag: 1.6.8
