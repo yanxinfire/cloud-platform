@@ -1,0 +1,10 @@
+Thank you for installing {{ .Chart.Name }}!
+
+To check the status of the deployment:
+
+  kubectl get deployments -l app={{ include "cloud-platform.fullname" . }}
+
+To get the service endpoint (if ClusterIP, use port-forwarding):
+
+  kubectl port-forward svc/{{ include "cloud-platform.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }}
+

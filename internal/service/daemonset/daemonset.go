@@ -29,7 +29,7 @@ func (d *DaemonSetService) CreateDaemonSet(
 func (d *DaemonSetService) generateK8sDaemonSet(
 	req *types.CreateDaemonSetRequest) (*appv1.DaemonSet, error) {
 	appName := req.Name
-	envs := []corev1.EnvVar{}
+	var envs []corev1.EnvVar
 	for k, v := range req.Enviroments {
 		envs = append(envs, corev1.EnvVar{
 			Name:  k,
@@ -37,7 +37,7 @@ func (d *DaemonSetService) generateK8sDaemonSet(
 		})
 	}
 
-	ports := []corev1.ContainerPort{}
+	var ports []corev1.ContainerPort
 	for _, p := range req.Ports {
 		ports = append(ports, corev1.ContainerPort{ContainerPort: p})
 	}

@@ -1,7 +1,6 @@
 package job
 
 import (
-	"github.com/yanxinfire/cloud-platform/config"
 	"github.com/yanxinfire/cloud-platform/internal/service/job"
 
 	"github.com/gin-gonic/gin"
@@ -13,7 +12,7 @@ type jobRouter struct {
 
 func NewJobRouter(grp *gin.RouterGroup) {
 	r := &jobRouter{
-		backend: job.NewJobService(config.RDB),
+		backend: job.NewJobService(),
 	}
 
 	gns := grp.Group("/clusters/:cluster/namespaces/:namespace")

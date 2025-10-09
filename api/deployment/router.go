@@ -1,7 +1,6 @@
 package deployment
 
 import (
-	"github.com/yanxinfire/cloud-platform/config"
 	"github.com/yanxinfire/cloud-platform/internal/service/deployment"
 
 	"github.com/gin-gonic/gin"
@@ -13,7 +12,7 @@ type deploymentRouter struct {
 
 func NewDeploymentRouter(grp *gin.RouterGroup) {
 	r := &deploymentRouter{
-		backend: deployment.NewDeploymentService(config.RDB),
+		backend: deployment.NewDeploymentService(),
 	}
 
 	gns := grp.Group("/clusters/:cluster/namespaces/:namespace")
