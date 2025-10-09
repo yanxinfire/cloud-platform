@@ -11,12 +11,10 @@ import (
 	"github.com/swaggo/swag"
 
 	"github.com/sirupsen/logrus"
-	"gorm.io/gorm"
 )
 
 type Server struct {
 	server   *http.Server
-	db       *gorm.DB
 	addr     string
 	certFile string
 	keyFile  string

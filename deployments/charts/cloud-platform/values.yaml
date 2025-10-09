@@ -1,0 +1,44 @@
+replicaCount: 1
+
+image:
+  repository: yanxinfire0306/cloud-platform
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+
+serviceAccount:
+  create: true
+  name: ""
+
+resources: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+ingress:
+  enabled: false
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+env: {}
+config:
+  enabled: false
+  data: {}
+
+rbac:
+  create: true
+  rules: []
+
+secret:
+  enabled: false
+  data: {}

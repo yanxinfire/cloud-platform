@@ -19,11 +19,9 @@ var (
 )
 
 type Config struct {
-	RunMode           string `mapstructure:"runMode"` // dev or prod
-	LogMode           string `mapstructure:"logMode"` // file or ""
-	DatabaseAddress   string `mapstructure:"databaseAddress"`
-	PrometheusAddress string `mapstructure:"prometheusAddress"`
-	KubeConfigPath    string `mapstructure:"kubeConfigPath"`
+	RunMode        string `mapstructure:"runMode"` // dev or prod
+	LogMode        string `mapstructure:"logMode"` // file or ""
+	KubeConfigPath string `mapstructure:"kubeConfigPath"`
 }
 
 func InitConfig(configName string) error {

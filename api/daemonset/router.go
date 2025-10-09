@@ -1,7 +1,6 @@
 package daemonset
 
 import (
-	"github.com/yanxinfire/cloud-platform/config"
 	"github.com/yanxinfire/cloud-platform/internal/service/daemonset"
 
 	"github.com/gin-gonic/gin"
@@ -13,7 +12,7 @@ type daemonSetRouter struct {
 
 func NewDaemonSetRouter(grp *gin.RouterGroup) {
 	r := &daemonSetRouter{
-		backend: daemonset.NewDaemonSetService(config.RDB),
+		backend: daemonset.NewDaemonSetService(),
 	}
 
 	gns := grp.Group("/clusters/:cluster/namespaces/:namespace")

@@ -1,6 +1,4 @@
 runMode: "dev"
 #logMode: "file"
-databaseAddress: "root:root@tcp(localhost:3306)/agents"
-prometheusAddress: "https://192.168.1.1:9090/api/v1"
 kubeConfigPath: "/home/xinyan/.kube/config"
 
