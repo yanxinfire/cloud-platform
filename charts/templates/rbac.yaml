@@ -22,8 +22,9 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: {{ include "cloud-platform.fullname" . }}-sa
+    namespace: {{ .Release.Namespace }}
 roleRef:
-  kind: Role
+  kind: ClusterRole
   name: {{ include "cloud-platform.fullname" . }}-role
   apiGroup: rbac.authorization.k8s.io
 {{- end }}
