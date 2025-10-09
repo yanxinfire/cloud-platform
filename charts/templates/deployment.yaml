@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "cloud-platform.fullname" . }}
+  labels:
+    app: {{ include "cloud-platform.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "cloud-platform.fullname" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "cloud-platform.fullname" $ }}
+    spec:
+      serviceAccountName: {{ include "cloud-platform.fullname" $ }}-sa
+      volumes:
+        - name: config-volume
+          configMap:
+            name: {{ include "cloud-platform.fullname" . }}-config
+      containers:
+        - name: cloud-platform
+          image: "{{ include "cloud-platform.image" . }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.targetPort }}
+          volumeMounts:
+            - name: config-volume
+              mountPath: /app/config
+              readOnly: true
+          env:
+{{- range .Values.env }}
+          - name: {{ .name }}
+{{- if .value }}
+            value: {{ .value | quote }}
+{{- else if .valueFrom }}
+            valueFrom:
+{{ toYaml .valueFrom | indent 14 }}
+{{- end }}
+{{- end }}
+          resources:
+{{ toYaml .Values.resources | indent 12 }}
