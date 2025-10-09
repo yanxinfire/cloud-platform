@@ -3,8 +3,9 @@ package job
 import (
 	"context"
 	"fmt"
-	"github.com/yanxinfire/cloud-platform/api/types"
 	"strings"
+
+	"github.com/yanxinfire/cloud-platform/api/types"
 
 	"github.com/pkg/errors"
 	batchv1 "k8s.io/api/batch/v1"

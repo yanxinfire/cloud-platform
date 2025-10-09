@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: cloud-platform
-  namespace: iot-cloud-platform
+  namespace: cloud-platform
   labels:
     app: cloud-platform
 spec:
@@ -15,7 +15,7 @@ spec:
       labels:
         app: cloud-platform
     spec:
-      serviceAccountName: cloud-platform-sa
+      serviceAccountName: cloud-platform
       containers:
         - name: cloud-platform
           env:
@@ -31,7 +31,7 @@ spec:
           #        envFrom:
           #        - configMapRef:
           #            name: common-env
-          image: ncliot/cloud-platform:latest
+          image: yanxinfire0306/cloud-platform:latest
           volumeMounts:
             - name: appconfig
               mountPath: /app/config
@@ -40,4 +40,4 @@ spec:
       volumes:
         - name: appconfig
           configMap:
-            name: cloud-platform-appconfig
+            name: cloud-platform

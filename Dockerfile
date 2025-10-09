@@ -1,11 +1,11 @@
-FROM golang:1.19.3-buster AS builder
+FROM golang:1.25.1 AS builder
 
 COPY . /app
 WORKDIR /app
 
 RUN make build
 
-FROM busybox:1.31.0-glibc
+FROM busybox:stable-uclibc
 
 COPY --from=builder /app/bin/cloud-platform* /app/cloud-platform
 

@@ -3,8 +3,9 @@ package deployment
 import (
 	"context"
 	"fmt"
-	"github.com/yanxinfire/cloud-platform/api/types"
 	"strings"
+
+	"github.com/yanxinfire/cloud-platform/api/types"
 
 	"github.com/pkg/errors"
 	appv1 "k8s.io/api/apps/v1"
@@ -113,7 +114,7 @@ func (d *DeploymentService) UpdateDeployment(ctx context.Context,
 
 func (d *DeploymentService) ListDeployments(ctx context.Context,
 	cluster, namespace string) ([]types.SingleDeployment, error) {
-	resp := []types.SingleDeployment{}
+	var resp []types.SingleDeployment
 	deployments, err := d.k8sCli.AppsV1().Deployments(namespace).List(ctx, metav1.ListOptions{})
 	if err != nil {
 		return nil, err

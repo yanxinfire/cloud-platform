@@ -14,7 +14,7 @@ import (
 	"gorm.io/gorm"
 )
 
-type APIServer struct {
+type Server struct {
 	server   *http.Server
 	db       *gorm.DB
 	addr     string
@@ -23,8 +23,8 @@ type APIServer struct {
 	groups   []func(*gin.RouterGroup)
 }
 
-func New(opts ...Option) (*APIServer, error) {
-	s := &APIServer{}
+func New(opts ...Option) *Server {
+	s := &Server{}
 	for _, opt := range opts {
 		opt(s)
 	}
@@ -36,11 +36,11 @@ func New(opts ...Option) (*APIServer, error) {
 	}
 	server.SetKeepAlivesEnabled(true)
 	s.server = server
-	return s, nil
+	return s
 }
 
 // LaunchHTTP will start the apiserver
-func (s *APIServer) LaunchHTTP(errChan chan<- error) {
+func (s *Server) LaunchHTTP(errChan chan<- error) {
 	go func() {
 		err := s.server.ListenAndServe()
 		if err != nil && goerr.Is(err, http.ErrServerClosed) {
@@ -50,7 +50,7 @@ func (s *APIServer) LaunchHTTP(errChan chan<- error) {
 }
 
 // LaunchHTTPS will start the apiserver
-func (s *APIServer) LaunchHTTPS(errChan chan<- error) {
+func (s *Server) LaunchHTTPS(errChan chan<- error) {
 	go func() {
 		if s.certFile == "" || s.keyFile == "" {
 			errChan <- errors.New("missing certFile or keyFile")
@@ -63,13 +63,13 @@ func (s *APIServer) LaunchHTTPS(errChan chan<- error) {
 }
 
 // Shutdown will close the apiserver
-func (s *APIServer) Shutdown(ctx context.Context) error {
+func (s *Server) Shutdown(ctx context.Context) error {
 	logrus.Info("sever shutting down")
 	return s.server.Shutdown(ctx)
 }
 
 // SwaggerJSON use /swagger.json and /doc.json 404
-func (s *APIServer) SwaggerJSON(c *gin.Context) {
+func (s *Server) SwaggerJSON(c *gin.Context) {
 	path := c.Param("any")
 	switch path {
 	case "/doc.json":

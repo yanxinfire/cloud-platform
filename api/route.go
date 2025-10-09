@@ -23,7 +23,7 @@ import (
 // @license.url http://www.apache.org/licenses/LICENSE-2.0.html
 // @host 127.0.0.1:8090
 // @BasePath /api/v1/cloud
-func (s *APIServer) setupRoute() http.Handler {
+func (s *Server) setupRoute() http.Handler {
 	// cloud-platform.yanxin.cn
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()

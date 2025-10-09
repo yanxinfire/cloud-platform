@@ -23,16 +23,13 @@ func NewMainCmd(ctx context.Context) *cobra.Command {
 		Use:  "cloud-platform",
 		Long: "cloud-platform",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			apiServer, err := api.New(
+			apiServer := api.New(
 				api.WithAddress(serverAddr),
 				api.WithGinGroups(
 					deployment.NewDeploymentRouter,
 					daemonset.NewDaemonSetRouter,
 					job.NewJobRouter,
 				))
-			if err != nil {
-				return errors.Wrap(err, "failed to init API server")
-			}
 			errCh := make(chan error, 1)
 			apiServer.LaunchHTTP(errCh)
 

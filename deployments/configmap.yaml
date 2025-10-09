@@ -2,9 +2,9 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: cloud-platform
-  namespace: iot-cloud-platform
+  namespace: cloud-platform
 data:
-  cloud-platform.yaml: |
+  config.yaml: |
     runMode: "dev"
     logMode: ""
 

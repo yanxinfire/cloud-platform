@@ -2,11 +2,8 @@ package config
 
 import (
 	"fmt"
-	"net"
 	"os"
-	"time"
 
-	"github.com/sirupsen/logrus"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
@@ -39,8 +36,7 @@ func initRDBClient() (*gorm.DB, error) {
 	return db, nil
 }
 
-func initK8sClient() (*kubernetes.Clientset, error) {
-	kubeconfigFile := "./config/kubeconfig"
+func initK8sClient(kubeconfigFile string) (*kubernetes.Clientset, error) {
 	var config *rest.Config
 	_, err := os.Stat(kubeconfigFile)
 	if err != nil {
@@ -52,26 +48,4 @@ func initK8sClient() (*kubernetes.Clientset, error) {
 		return nil, err
 	}
 	return kubernetes.NewForConfig(config)
-}
-
-func initRabbitMQClient() {
-	logrus.Info("Waiting for RabbitMQ (15s)...")
-	rabbitChan := make(chan bool)
-	go func() {
-		timeout := 15
-		for i := 0; i < timeout; i++ {
-			address := net.JoinHostPort(Cfg.GetRabbitHost(), Cfg.GetRabbitPort())
-			conn, err := net.Dial("tcp", address)
-			if err == nil {
-				_ = conn.Close()
-				rabbitChan <- true
-				return
-			}
-			time.Sleep(time.Second)
-		}
-		rabbitChan <- false
-	}()
-	if !<-rabbitChan {
-		logrus.Fatal("RabbitMQ: Host unreachable/Timeout")
-	}
 }
