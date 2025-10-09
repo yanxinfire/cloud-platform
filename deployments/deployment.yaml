@@ -23,20 +23,10 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.namespace
-          #        - name: RDB_PASSWORD
-          #          valueFrom:
-          #            secretKeyRef:
-          #              name: pg-secret
-          #              key: postgresql-password
-          #        envFrom:
-          #        - configMapRef:
-          #            name: common-env
           image: yanxinfire0306/cloud-platform:latest
           volumeMounts:
             - name: appconfig
               mountPath: /app/config
-      #      imagePullSecrets:
-      #      - name: {{ .Values.image.pullSecret }}
       volumes:
         - name: appconfig
           configMap:
